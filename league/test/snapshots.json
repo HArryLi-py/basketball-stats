@@ -1,0 +1,677 @@
+[
+  {
+    "schema": "league-score/1",
+    "fixtureId": "G01",
+    "gameId": "example-G01",
+    "revision": 5,
+    "updatedMs": 1798246151640,
+    "status": "running",
+    "period": 1,
+    "regulationPeriods": 4,
+    "remainingMs": 597637,
+    "shotMs": null,
+    "restMs": 0,
+    "possession": null,
+    "teams": [
+      {
+        "id": "A",
+        "score": 3,
+        "byPeriod": [
+          3
+        ],
+        "periodFouls": 0,
+        "timeouts": 0
+      },
+      {
+        "id": "D",
+        "score": 2,
+        "byPeriod": [
+          2
+        ],
+        "periodFouls": 0,
+        "timeouts": 0
+      }
+    ]
+  },
+  {
+    "schema": "league-score/1",
+    "fixtureId": "G01",
+    "gameId": "example-G01",
+    "revision": 8,
+    "updatedMs": 1798246295232,
+    "status": "stopped",
+    "period": 1,
+    "regulationPeriods": 4,
+    "remainingMs": 582909,
+    "shotMs": null,
+    "restMs": 0,
+    "possession": null,
+    "teams": [
+      {
+        "id": "A",
+        "score": 3,
+        "byPeriod": [
+          3
+        ],
+        "periodFouls": 0,
+        "timeouts": 0
+      },
+      {
+        "id": "D",
+        "score": 4,
+        "byPeriod": [
+          4
+        ],
+        "periodFouls": 1,
+        "timeouts": 0
+      }
+    ]
+  },
+  {
+    "schema": "league-score/1",
+    "fixtureId": "G01",
+    "gameId": "example-G01",
+    "revision": 9,
+    "updatedMs": 1798246437243,
+    "status": "final",
+    "period": 1,
+    "regulationPeriods": 4,
+    "remainingMs": 582909,
+    "shotMs": null,
+    "restMs": 0,
+    "possession": null,
+    "teams": [
+      {
+        "id": "A",
+        "score": 3,
+        "byPeriod": [
+          3
+        ],
+        "periodFouls": 0,
+        "timeouts": 0,
+        "totals": {
+          "points": 3,
+          "rebounds": 0,
+          "assists": 0,
+          "steals": 0,
+          "blocks": 0,
+          "fouls": 0,
+          "turnovers": 0,
+          "offensiveRebounds": 0,
+          "defensiveRebounds": 0,
+          "two": {
+            "made": 0,
+            "attempted": 0
+          },
+          "three": {
+            "made": 1,
+            "attempted": 1
+          },
+          "freeThrow": {
+            "made": 0,
+            "attempted": 0
+          }
+        },
+        "unassigned": {
+          "points": 0,
+          "rebounds": 0,
+          "assists": 0,
+          "steals": 0,
+          "blocks": 0,
+          "fouls": 0,
+          "turnovers": 0,
+          "offensiveRebounds": 0,
+          "defensiveRebounds": 0,
+          "two": {
+            "made": 0,
+            "attempted": 0
+          },
+          "three": {
+            "made": 0,
+            "attempted": 0
+          },
+          "freeThrow": {
+            "made": 0,
+            "attempted": 0
+          }
+        },
+        "unassignedCount": 0,
+        "players": [
+          {
+            "id": "A-1",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-2",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-3",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-4",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-5",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-6",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-7",
+            "playedMs": null,
+            "points": 3,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 1,
+              "attempted": 1
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-8",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-9",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "A-10",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "score": 4,
+        "byPeriod": [
+          4
+        ],
+        "periodFouls": 1,
+        "timeouts": 0,
+        "totals": {
+          "points": 4,
+          "rebounds": 0,
+          "assists": 0,
+          "steals": 0,
+          "blocks": 0,
+          "fouls": 1,
+          "turnovers": 0,
+          "offensiveRebounds": 0,
+          "defensiveRebounds": 0,
+          "two": {
+            "made": 2,
+            "attempted": 2
+          },
+          "three": {
+            "made": 0,
+            "attempted": 0
+          },
+          "freeThrow": {
+            "made": 0,
+            "attempted": 0
+          }
+        },
+        "unassigned": {
+          "points": 0,
+          "rebounds": 0,
+          "assists": 0,
+          "steals": 0,
+          "blocks": 0,
+          "fouls": 0,
+          "turnovers": 0,
+          "offensiveRebounds": 0,
+          "defensiveRebounds": 0,
+          "two": {
+            "made": 0,
+            "attempted": 0
+          },
+          "three": {
+            "made": 0,
+            "attempted": 0
+          },
+          "freeThrow": {
+            "made": 0,
+            "attempted": 0
+          }
+        },
+        "unassignedCount": 0,
+        "players": [
+          {
+            "id": "D-1",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-2",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-3",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-4",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-5",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-6",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-7",
+            "playedMs": null,
+            "points": 4,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 1,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 2,
+              "attempted": 2
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-8",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          },
+          {
+            "id": "D-9",
+            "playedMs": null,
+            "points": 0,
+            "rebounds": 0,
+            "assists": 0,
+            "steals": 0,
+            "blocks": 0,
+            "fouls": 0,
+            "turnovers": 0,
+            "offensiveRebounds": 0,
+            "defensiveRebounds": 0,
+            "two": {
+              "made": 0,
+              "attempted": 0
+            },
+            "three": {
+              "made": 0,
+              "attempted": 0
+            },
+            "freeThrow": {
+              "made": 0,
+              "attempted": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+
+#linkState{padding:10px 14px;background:#fff1c9;color:#6a4700;border-radius:8px;font-size:14px;margin:16px 0}
+.example-data .lead:after{content:'演示';color:#143566;background:#ffda75;padding:2px 8px;border-radius:5px;letter-spacing:.04em;font-size:12px}
+.no-feed .floor-clock{color:#974128;background:#ffede5}
+.floor-clock{display:inline-block;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;background:#ffda75;color:#15365d;padding:4px 10px;border-radius:5px;letter-spacing:.02em}
+.duel .floor-clock{margin:4px 0}
+
+.match i,.state,.liveboard th,.boxscore th,.boxscore td{white-space:nowrap}
+.liveboard .score-top,.liveboard .floor-info{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:18px 22px}
+.liveboard .matchup{padding:0 0 20px;background:linear-gradient(115deg,#102e53,#1c497e);color:white}
+.liveboard .matchup>div{margin:0}
+.liveboard .matchup .score-top{font-size:14px;letter-spacing:.05em;background:#102d5175;color:white;padding:12px 18px}
+.liveboard .score-top span{color:#ffdc86}
+.liveboard .matchup small{color:#d6e5f5;font-size:12px}
+.liveboard .matchup .tally{display:grid;grid-template-columns:1fr minmax(38%,auto) 1fr;gap:6px;padding:24px 6px 16px}
+.liveboard .side-link{font-size:15px;white-space:nowrap;color:#fff}
+.liveboard .side-link .badge{box-shadow:0 0 0 2px #ffffff35;width:50px;font-size:26px;border-radius:14px;margin-bottom:9px}
+.liveboard .tally i{display:block;color:#fff;font:800 clamp(32px,9.6vw,56px)/1.15 Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.liveboard .floor-clock{font-size:14px;line-height:1.5;margin-top:10px;padding:4px 10px}
+.score-foot{display:flex;justify-content:space-between;padding:14px 18px;font-size:13px;color:var(--muted);align-items:center}
+.score-foot a{color:#225da3}
+.demo-controls{display:flex;gap:4px;padding:5px;align-items:center;background:#e3ebf4;border-radius:12px;font-size:14px}
+.demo-controls span{margin:0 10px;font-size:12px}
+.demo-controls button{padding:9px;flex:1;border-radius:8px;color:var(--ink)}
+.demo-controls button[aria-pressed=true]{color:white;background:#153861}
+@media(max-width:360px){.score-foot{padding:12px 8px}.liveboard .tally i{font-size:25px}.demo-controls span{margin:0 4px}.liveboard .floor-clock{font-size:12px}}
+.liveboard .score-top small{color:#e2effc}
+.liveboard .floor-info{font-size:14px;background:#edf4fb}
+.floor-info b{display:block;margin-bottom:5px}
+.floor-info span:last-child{text-align:right}
+.liveboard table{min-width:100%}
+.liveboard th,.liveboard td{padding:12px 9px;white-space:nowrap}
+.scroller .boxscore{min-width:840px}
+.boxscore td,.boxscore th{padding:12px 9px;white-space:nowrap}
+.boxscore tr:last-child{background:#edf4fb;font-weight:bold}
+.boxscore :is(td,th):first-child{position:sticky;left:0;background:#edf4fb;color:#173c67;font-weight:700}
+.boxscore td:nth-child(2){color:#175fa5;font-weight:700}
+.boxscore td:last-child{color:inherit;font-weight:400}
+@media(max-width:560px){.liveboard .score-top,.liveboard .floor-info{padding:15px;gap:9px}
+.liveboard .floor-info{font-size:12px}
+.matchup>div{gap:10px}.liveboard th,.liveboard td{padding:10px 7px}
+.duel>div{gap:10px}.duel button{white-space:nowrap}.duel i{white-space:nowrap}
+.row{padding:14px 10px}.row .badge{display:none}}
+
+
+/* Phone scoreboard and referee handoff */
+#tools:not([hidden]),.endpoint,.contest button,.verified{display:flex;align-items:center}
+#tools{gap:18px;border-bottom:var(--line);margin-bottom:12px}
+#tools button,.feed-check,.phone-open,#probeAgain,#copyApi{min-height:44px;font-weight:600;font-size:14px;color:#204e82}
+#tools .feed-check,.meta .feed-check{margin-right:auto;font-size:13px;font-variant-numeric:tabular-nums;font-weight:500}
+.feed-check:before{content:"";display:inline-block;width:7px;height:7px;background:#15825e;border-radius:50%;margin-right:6px;vertical-align:2px}
+.no-feed .feed-check:before{background:#af3d20}
+.feed-check[aria-busy]:before{background:#d59a21}
+.liveboard .matchup .tally,.contest{font-variant-numeric:tabular-nums}
+body[data-route=games] #page>section.matchup{background:linear-gradient(120deg,#102e53,#1c497e);color:white}
+#page>section.matchup :is(small,i){color:#deebfc}
+#page>section.matchup i{font-size:20px;color:#ffda75}
+#page>section.matchup .badge{box-shadow:0 0 0 2px #ffffff40}
+#page>section.matchup>div{gap:clamp(20px,7vw,64px);font-size:18px}
+#page>section.matchup a{color:inherit}
+#page>section.matchup small{margin-top:6px}
+#tools:not([hidden])+#page .line{margin:12px 0}
+.phone-open{display:block;margin:8px auto 16px;padding:0 16px;border-radius:8px;background:#e6eef9}
+dialog{overflow-y:auto;max-height:88svh;overscroll-behavior:contain;background:white}
+dialog:has(.pair){width:min(94%,460px)}
+dialog .heading{position:sticky;top:0;background:white;z-index:1}
+dialog .heading button{width:44px;min-height:44px}
+.pair{padding:16px 20px 20px;font-size:15px;line-height:1.6}
+.pair p{padding:0;margin:0 0 14px;color:#455d78}
+.pair label{font-size:14px;font-weight:650}
+.pair input:not([type=checkbox]){display:block;min-width:0;width:100%;padding:10px;border-radius:8px;border:1px solid #bbcadc;font-weight:400;line-height:1.5;color:var(--ink);background:#f6f9fd;margin:5px 0 12px}
+.pair input{font-size:16px;font-family:inherit}
+.pair .endpoint #endpoint{font-size:13px;letter-spacing:-.02em;margin:4px 0}
+.endpoint{gap:6px;margin-bottom:14px}
+#copyApi,.pair .phone-open{background:#173f72;color:white;border-radius:8px;padding:0 12px;white-space:nowrap}
+#probe{color:#163961;border-top:var(--line);padding-top:12px;font-weight:550}
+.pair .phone-open{margin:6px 0;width:100%}
+.verified{gap:8px;min-height:44px}
+.verified input{accent-color:#173f72;width:18px;height:18px}
+#numbers [role=alert]{color:#942e19}
+#numbers h4{margin:8px 0;font-size:18px}
+@media(max-width:370px){
+  #tools{gap:10px}
+  #tools button,.meta .feed-check{font-size:12px}
+  .endpoint{flex-direction:column;align-items:stretch}
+  .pair{padding:12px 14px}
+}
+
+.liveboard tbody tr:nth-child(2n+3) td{border-top:2px solid #b9cbdd}
+.liveboard tbody tr:nth-child(-n+2) td:last-child{font-weight:800;color:#112f51}
+@media(max-width:560px){
+  .liveboard .extended :is(th,td){padding:11px 2px;font-size:12px}
+  .liveboard :is(th,td):first-child{position:sticky;left:0;background:white}
+  .liveboard :is(th,td):last-child{position:sticky;right:0;background:#f3f7fb}
+}

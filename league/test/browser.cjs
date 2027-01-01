@@ -1,0 +1,105 @@
+'use strict'
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+const {createLeague,page}=require('../server.cjs')
+const {exampleRosters}=require('../protocol.cjs')
+const {writeFileSync,mkdirSync}=require('node:fs')
+const [running,stopped,final]=require('./snapshots.json')
+const token='local-browser-test-not-for-live'
+async function main(){
+  const {server,state}=createLeague({file:':memory:',rosters:exampleRosters(),token,demo:true,showPlayers:true})
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  const url='http://127.0.0.1:'+server.address().port
+  const push=async msg=>{
+    const r=await fetch(url+'/api/v1/fixtures/G01/score',{method:'PUT',
+      headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+      body:JSON.stringify({...msg,updatedMs:Date.now()})})
+    assert.equal(r.status,200,await r.text())
+  }
+  let browser
+  try{
+    browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
+    const tab=await browser.newPage({viewport:{width:390,height:844}})
+    const errors=[]
+    tab.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
+    tab.setDefaultTimeout(8000)
+    const noOverflow=async()=>assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab.url())
+    mkdirSync('practice-public',{recursive:true})
+    await tab.goto(url)
+    await tab.locator('.duel button').first().waitFor()
+    await noOverflow()
+    await tab.locator('.hero .gold').click()
+    await tab.waitForURL('**/#/games/G01')
+    await push(running)
+    await tab.locator('.liveboard .floor-clock').waitFor()
+    const before=await tab.locator('.liveboard .floor-clock').textContent()
+    await tab.waitForFunction(s=>document.querySelector('.liveboard .floor-clock').textContent!==s,before)
+    assert.equal(await tab.locator('.matchup i').textContent(),'3 : 2')
+    await noOverflow()
+    await tab.screenshot({path:'practice-public/live.png',fullPage:true})
+    await push(stopped)
+    await tab.locator('.score-top span',{hasText:'停表'}).waitFor()
+    assert.equal(await tab.locator('.matchup i').textContent(),'3 : 4')
+    await push(final)
+    await tab.locator('table.boxscore').first().waitFor()
+    await noOverflow()
+    assert.equal(await tab.locator('table.boxscore').count(),2)
+    await tab.screenshot({path:'practice-public/final.png',fullPage:true})
+    const html=page({initial:state()})
+    writeFileSync('practice-public/index.html',html)
+    for(const route of ['home','schedule?status=finished','standings','teams/A','playoffs','games/G01']){
+      await tab.goto(url+'/#/'+route)
+      await tab.waitForFunction(key=>document.body.dataset.route===key,route.split(/[?/]/)[0])
+      if(route==='standings')assert.match(await tab.locator('#page tbody tr').first().textContent(),/D 队/)
+      if(route==='schedule?status=finished')assert.equal(await tab.locator('#fixtures .fixture').count(),1)
+      for(const width of [320,390,1280]){
+        await tab.setViewportSize({width,height:844})
+        await noOverflow()
+        if(route==='standings'){
+          assert.ok(await tab.locator('#page .ranking').evaluate(el=>el.offsetWidth<=el.parentElement.clientWidth+1))
+        }
+      }
+    }
+    await tab.goto('file://'+process.cwd()+'/dist/index.html#/schedule')
+    assert.equal(await tab.locator('#fixtures .fixture').count(),9)
+    assert.ok(await tab.locator('#filters').isVisible())
+    await tab.setViewportSize({width:390,height:844})
+    await tab.reload()
+    const filters=tab.locator('#filters')
+    assert.ok(await filters.isHidden())
+    const summary=tab.locator('#filterPanel summary')
+    await summary.click()
+    await filters.locator('[name=team]').selectOption('A')
+    assert.equal(await tab.locator('#fixtures .fixture').count(),3)
+    await summary.click()
+    assert.equal(await tab.locator('#selection').textContent(),'A 队')
+    await summary.click()
+    await filters.locator('[type=reset]').click()
+    assert.equal(await tab.locator('#fixtures .fixture').count(),9)
+    await tab.locator('nav button').first().click()
+    await tab.locator('.hero .jump').click()
+    await tab.waitForURL(/#\/schedule$/)
+    await summary.waitFor()
+    assert.ok(await filters.isHidden())
+    await tab.goto('file://'+process.cwd()+'/practice-public/index.html#/games/G01')
+    assert.equal(await tab.locator('table.boxscore').count(),2)
+    await tab.setViewportSize({width:390,height:844})
+    await tab.goto('file://'+process.cwd()+'/practice-public/demo.html')
+    await tab.locator('.liveboard .floor-clock').waitFor()
+    await tab.locator('.demo-controls button').nth(1).click()
+    await tab.locator('.score-top span',{hasText:'停表'}).waitFor()
+    await tab.locator('.demo-controls button').last().click()
+    assert.equal(await tab.locator('table.boxscore').count(),2)
+    assert.equal(await tab.locator('.demo-controls button[aria-pressed=true]').textContent(),'完赛')
+    await tab.waitForTimeout(400)
+    await tab.screenshot({path:'practice-public/demo.png'})
+    await tab.locator('.demo-controls button').first().click()
+    assert.equal(await tab.locator('table.boxscore').count(),0)
+    assert.deepEqual(errors,[])
+    console.log('OK: live clock, stopped, final, standings, filters, mobile, desktop, static files')
+  }finally{
+    if(browser)await browser.close()
+    server.close()
+  }
+}
+main().catch(e=>{console.error(e);process.exitCode=1})
